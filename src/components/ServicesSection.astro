@@ -1,0 +1,28 @@
+---
+import officeOpenDoor from '../images/officeOpenDoor.jpg';
+
+const serviceGroups = [
+  { title: 'Who I work with', items: ['Kids', 'Teens', 'Adults'] },
+  { title: 'What I see', items: ['Trauma', 'Grief & loss', 'FND', 'Life transitions', 'Identity development', 'Navigating neurodivergence'] },
+  { title: 'Modalities', items: ['Parts Work', 'EMDR', 'ART', 'Expressive Therapy', 'Play Therapy for Kids'] },
+];
+---
+
+<section id="services" class="services" aria-labelledby="services-title">
+  <div class="services-content">
+    <h2 id="services-title">How I can support you.</h2>
+    <ul class="service-list" role="list">
+      {serviceGroups.map((group) => (
+        <li>
+          <h3>{group.title}</h3>
+          <ul class="service-details" role="list">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="services-image">
+    <img src={officeOpenDoor.src} width={officeOpenDoor.width} height={officeOpenDoor.height} alt="An open doorway into Rachel's therapy office" loading="lazy" />
+  </div>
+</section>

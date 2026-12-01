@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import bannerImage from '../images/bannerImage.jpg';
+---
+
+<BaseLayout
+  title="Rachel Hveem Therapy | Landing concept"
+  description="A landing-page concept for Rachel Hveem Therapy."
+>
+  <header class="site-header on-hero" id="site-header">
+    <a class="brand" href="/" aria-label="Rachel Hveem Therapy home">Rachel Hveem <span>Therapy</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#welcome">Welcome</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="#contact">Schedule with Rachel</a>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-banner" src={bannerImage.src} width={bannerImage.width} height={bannerImage.height} alt="A sunlit, welcoming counseling room with plants and a comfortable chair" />
+      <div class="light-wash" aria-hidden="true"></div>
+      <div class="light-wash light-wash--two" aria-hidden="true"></div>
+      <h1 id="hero-title" class="visually-hidden">Rachel Hveem Therapy</h1>
+      <a class="hero-cta" href="#contact">Schedule with Rachel <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <p>Alternate landing concept</p>
+      <h2 id="welcome-title">Soft light, a little movement, and plenty of room to breathe.</h2>
+      <p>This page lets you compare the ambient landing treatment without changing the main home page.</p>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Ready when you are.</h2>
+      <a class="contact-link" href="mailto:rachel@rachelhveemtherapy.com">Schedule with Rachel</a>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  const header = document.querySelector('#site-header');
+  const hero = document.querySelector('.hero');
+
+  if (header && hero) {
+    const observer = new IntersectionObserver(([entry]) => {
+      header.classList.toggle('on-hero', entry.isIntersecting);
+    }, { threshold: 0.08 });
+    observer.observe(hero);
+  }
+</script>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 10; min-height: 5.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0 2rem; background: var(--page); border-bottom: 1px solid var(--line); transition: background-color .25s ease, border-color .25s ease; }
+  .site-header.on-hero { justify-content: center; background: transparent; border-color: transparent; }.site-header.on-hero nav, .site-header.on-hero .header-cta { display: none; }.site-header.on-hero .brand { font-size: 3.5rem; text-shadow: 0 1px 12px var(--surface); }
+  .brand { color: var(--ink); text-decoration: none; font-size: 1.02rem; font-weight: 700; letter-spacing: .01em; }.brand span { font-weight: 400; }
+  nav { display: flex; gap: 1.5rem; } nav a { color: var(--muted); text-decoration: none; font-size: .88rem; } nav a:hover { text-decoration: underline; }
+  .header-cta, .hero-cta, .contact-link { display: inline-flex; align-items: center; justify-content: center; min-height: 2.9rem; padding: .75rem 1.1rem; background: var(--teal); border: 2px solid var(--teal); color: var(--on-dark); text-decoration: none; font-size: .84rem; font-weight: 700; letter-spacing: .01em; }.header-cta:hover, .hero-cta:hover, .contact-link:hover { background: var(--teal-hover); border-color: var(--teal-hover); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .hero { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; }.hero-banner { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  /* A single tall beam travels from the top-right toward the left, pivoting as it passes. */
+  .light-wash { position: absolute; top: -18vh; right: -24vw; width: min(62vw, 980px); min-width: 500px; height: 150vh; pointer-events: none; transform-origin: 50% 0; animation: beam-sweep 42s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .light-wash { z-index: -1; background: linear-gradient(90deg, transparent 0%, rgb(255 248 220 / .12) 27%, rgb(255 255 255 / .66) 50%, rgb(255 250 226 / .18) 73%, transparent 100%); filter: blur(16px); mix-blend-mode: screen; }
+  .light-wash--two { animation-delay: -21s; }
+  .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(circle at 34% 33%, rgb(255 255 255 / .32), transparent 36%); animation: ambient-glow 7s ease-in-out infinite alternate; }
+  .hero-cta { position: absolute; left: 50%; top: 70%; transform: translate(-50%, -50%); white-space: nowrap; }
+  .welcome, .contact { min-height: 100svh; display: grid; align-content: center; padding: 5rem max(2rem, calc((100vw - 760px) / 2)); }.welcome { background: var(--surface); text-align: center; }.welcome > * { max-width: 680px; margin-left: auto; margin-right: auto; }.welcome > p:first-child { margin: 0 0 1rem; color: var(--teal); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; }.welcome h2, .contact h2 { margin: 0 0 1.4rem; color: var(--ink); font-size: clamp(2.3rem, 5vw, 4.4rem); line-height: 1.05; font-weight: 500; letter-spacing: -.05em; }.welcome > p:last-child { color: var(--muted); line-height: 1.7; }
+  .contact { background: var(--page); text-align: center; justify-items: center; }.contact-link { width: max-content; }
+  @keyframes beam-sweep { 0% { transform: translate3d(0, 0, 0) rotate(2deg); opacity: .82; } 100% { transform: translate3d(-150vw, 0, 0) rotate(30deg); opacity: .82; } }
+  @keyframes ambient-glow { from { opacity: .45; transform: scale(.94); } to { opacity: .95; transform: scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) { .light-wash, .hero::after { animation: none; } }
+  @media (max-width: 799px) { .site-header { min-height: 4.75rem; padding: 0 1.25rem; }.site-header.on-hero .brand { font-size: clamp(1.45rem, 7vw, 2rem); }.site-header:not(.on-hero) nav { display: none; }.header-cta { min-height: 2.55rem; padding: .65rem .8rem; }.header-cta { font-size: 0; }.header-cta::after { content: 'Schedule'; font-size: .84rem; }.hero-banner { object-position: 58% center; }.hero-cta { top: 72%; }.welcome, .contact { min-height: auto; padding: 5rem 1.25rem; } }
+</style>

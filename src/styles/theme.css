@@ -1,0 +1,28 @@
+/*
+  Color scheme
+  Edit these values to change the site's palette. The rest of the site uses
+  these named variables rather than hard-coded colors.
+*/
+:root {
+  --ink: #234a63;
+  --muted: #3d647b;
+
+  --page: #faf6ed;
+  --surface: #ffffff;
+  --input: #faf6ed;
+
+  --teal-soft: #e1f1ed;
+  --teal: #2d829b;
+  --teal-hover: #286790;
+  --line: #bbd8d2;
+
+  --on-dark: #ffffff;
+  --on-dark-muted: #e5f4f0;
+  --on-dark-accent: #c6ebe3;
+
+  --focus: #174f8b;
+  --focus-ring: #b8d9ff;
+
+  --error-border: #ffd1c7;
+  --error-text: #fff0eb;
+}
